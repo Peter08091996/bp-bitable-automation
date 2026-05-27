@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>项目材料结构化工具</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">BP / 入孵申请 / 项目材料</p>
+        <h1>项目材料结构化工具</h1>
+        <p class="intro">上传材料，使用你自己的 DeepSeek API Key 在浏览器里抽取项目信息，并导出 JSON / CSV。</p>
+      </div>
+      <div class="notice">
+        <strong>公开版说明</strong>
+        <span>不会内置任何密钥；DeepSeek Key 只保存在你的浏览器。飞书自动写入请使用私有本地版。</span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>1. API 设置</h2>
+        <button id="clearConfig" class="ghost" type="button">清除本机保存</button>
+      </div>
+      <div class="config-grid">
+        <label>
+          <span>DeepSeek API Key</span>
+          <input id="apiKey" type="password" autocomplete="off" placeholder="sk-...">
+        </label>
+        <label>
+          <span>API Base URL</span>
+          <input id="baseUrl" type="url" value="https://api.deepseek.com">
+        </label>
+        <label>
+          <span>模型</span>
+          <input id="model" type="text" value="deepseek-v4-flash">
+        </label>
+        <label class="check-row">
+          <input id="rememberKey" type="checkbox">
+          <span>仅保存在本机浏览器</span>
+        </label>
+      </div>
+      <p class="hint">如果浏览器直连 API 失败，多半是 CORS 或网络策略限制；可以改填你自己的 OpenAI 兼容代理地址。</p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>2. 上传材料</h2>
+        <button id="clearData" class="ghost" type="button">清空本页数据</button>
+      </div>
+      <div class="upload-box">
+        <input id="fileInput" type="file" multiple accept=".pdf,.docx,.pptx,.txt,.md,.markdown,.csv,.xlsx">
+        <button id="processBtn" type="button">开始抽取</button>
+      </div>
+      <p class="hint">支持 PDF、DOCX、PPTX、TXT、Markdown、CSV、XLSX。可一次上传多份，同项目会自动合并。</p>
+    </section>
+
+    <section class="status" id="status">等待上传材料。</section>
+
+    <section class="metrics">
+      <div><strong id="projectCount">0</strong><span>项目</span></div>
+      <div><strong id="materialCount">0</strong><span>材料</span></div>
+      <div><strong id="teamCount">0</strong><span>团队成员</span></div>
+      <div><strong id="needCount">0</strong><span>入孵需求</span></div>
+    </section>
+
+    <section class="panel results">
+      <div class="panel-head">
+        <h2>3. 结果预览</h2>
+        <div class="actions">
+          <button id="copyJson" class="secondary" type="button">复制 JSON</button>
+          <button id="downloadJson" class="secondary" type="button">下载 JSON</button>
+          <button id="downloadCsv" type="button">下载 CSV 包</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>项目名称</th>
+              <th>公司名称</th>
+              <th>来源</th>
+              <th>行业</th>
+              <th>研发阶段</th>
+              <th>评级</th>
+            </tr>
+          </thead>
+          <tbody id="projectRows">
+            <tr><td colspan="6" class="empty">暂无结果</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <textarea id="jsonOutput" spellcheck="false" readonly placeholder="抽取结果会显示在这里"></textarea>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <script src="./schema.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

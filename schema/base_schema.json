@@ -1,0 +1,265 @@
+{
+  "version": "2026-05-27-v2",
+  "description": "项目 BP 与入孵申请材料合并入库的飞书多维表格结构，面向日常跟进、入孵运营和统计看板。",
+  "tables": [
+    {
+      "key": "projects",
+      "name": "项目总览",
+      "default_view_name": "全部项目",
+      "primary_field": "项目名称",
+      "fields": [
+        {"field_name": "项目名称", "type": 1, "ui_type": "Text"},
+        {"field_name": "公司名称", "type": 1, "ui_type": "Text"},
+        {"field_name": "项目简称/产品", "type": 1, "ui_type": "Text"},
+        {
+          "field_name": "项目来源",
+          "type": 4,
+          "ui_type": "MultiSelect",
+          "property": {"options": [{"name": "BP"}, {"name": "入孵申请"}, {"name": "项目材料"}, {"name": "人工补充"}, {"name": "其他"}]}
+        },
+        {
+          "field_name": "入库状态",
+          "type": 3,
+          "ui_type": "SingleSelect",
+          "property": {"options": [{"name": "待复核"}, {"name": "需补材料"}, {"name": "材料完整"}, {"name": "已约沟通"}, {"name": "已入孵"}, {"name": "暂缓"}, {"name": "淘汰"}]}
+        },
+        {
+          "field_name": "孵化类型",
+          "type": 3,
+          "ui_type": "SingleSelect",
+          "property": {"options": [{"name": "待定"}, {"name": "内部孵化"}, {"name": "创新中心孵化"}, {"name": "外部赋能"}, {"name": "概念验证"}]}
+        },
+        {
+          "field_name": "项目阶段",
+          "type": 3,
+          "ui_type": "SingleSelect",
+          "property": {"options": [{"name": "待初筛"}, {"name": "概念验证"}, {"name": "初创期"}, {"name": "成长期"}, {"name": "加速期"}, {"name": "已毕业"}, {"name": "暂缓/淘汰"}]}
+        },
+        {
+          "field_name": "行业方向",
+          "type": 4,
+          "ui_type": "MultiSelect",
+          "property": {"options": [{"name": "IVD"}, {"name": "创新药"}, {"name": "细胞治疗"}, {"name": "合成生物"}, {"name": "类器官"}, {"name": "医疗器械"}, {"name": "科研服务"}, {"name": "人工智能"}, {"name": "教育科技"}, {"name": "大数据"}, {"name": "脑机接口"}, {"name": "其他"}]}
+        },
+        {"field_name": "细分赛道", "type": 1, "ui_type": "Text"},
+        {"field_name": "疾病/应用场景", "type": 1, "ui_type": "Text"},
+        {"field_name": "核心产品/管线", "type": 1, "ui_type": "Text"},
+        {"field_name": "一句话简介", "type": 1, "ui_type": "Text"},
+        {"field_name": "当前进展", "type": 1, "ui_type": "Text"},
+        {
+          "field_name": "研发阶段",
+          "type": 3,
+          "ui_type": "SingleSelect",
+          "property": {"options": [{"name": "未披露"}, {"name": "概念验证"}, {"name": "临床前"}, {"name": "IND准备"}, {"name": "临床I期"}, {"name": "临床II期"}, {"name": "临床III期"}, {"name": "注册/上市"}, {"name": "商业化"}, {"name": "非生物医药"}]}
+        },
+        {"field_name": "商业模式", "type": 1, "ui_type": "Text"},
+        {
+          "field_name": "融资阶段",
+          "type": 3,
+          "ui_type": "SingleSelect",
+          "property": {"options": [{"name": "未融资"}, {"name": "种子轮"}, {"name": "天使轮"}, {"name": "Pre-A"}, {"name": "A轮"}, {"name": "B轮及以后"}, {"name": "未披露"}, {"name": "不适用"}]}
+        },
+        {"field_name": "融资金额/估值", "type": 1, "ui_type": "Text"},
+        {"field_name": "知识产权/资质", "type": 1, "ui_type": "Text"},
+        {"field_name": "平台/资源需求", "type": 1, "ui_type": "Text"},
+        {"field_name": "关键风险", "type": 1, "ui_type": "Text"},
+        {"field_name": "待确认事项", "type": 1, "ui_type": "Text"},
+        {"field_name": "资料完整度", "type": 2, "ui_type": "Number", "property": {"formatter": "0"}},
+        {"field_name": "AI置信度", "type": 2, "ui_type": "Number", "property": {"formatter": "0"}},
+        {
+          "field_name": "推荐评级",
+          "type": 3,
+          "ui_type": "SingleSelect",
+          "property": {"options": [{"name": "A-优先推进"}, {"name": "B-继续跟进"}, {"name": "C-观察"}, {"name": "D-暂缓"}]}
+        },
+        {
+          "field_name": "优先级",
+          "type": 3,
+          "ui_type": "SingleSelect",
+          "property": {"options": [{"name": "P0-本周推进"}, {"name": "P1-近期跟进"}, {"name": "P2-观察"}, {"name": "P3-暂缓"}]}
+        },
+        {"field_name": "负责人", "type": 1, "ui_type": "Text"},
+        {"field_name": "下一步", "type": 1, "ui_type": "Text"},
+        {"field_name": "下次跟进日期", "type": 5, "ui_type": "DateTime", "property": {"date_formatter": "yyyy-MM-dd"}},
+        {"field_name": "最近材料日期", "type": 5, "ui_type": "DateTime", "property": {"date_formatter": "yyyy-MM-dd"}},
+        {"field_name": "来源文件汇总", "type": 1, "ui_type": "Text"},
+        {"field_name": "最近更新时间", "type": 1002, "ui_type": "ModifiedTime"}
+      ]
+    },
+    {
+      "key": "materials",
+      "name": "材料库",
+      "default_view_name": "全部材料",
+      "primary_field": "材料标题",
+      "fields": [
+        {"field_name": "材料标题", "type": 1, "ui_type": "Text"},
+        {"field_name": "项目名称", "type": 1, "ui_type": "Text"},
+        {
+          "field_name": "材料类型",
+          "type": 3,
+          "ui_type": "SingleSelect",
+          "property": {"options": [{"name": "BP"}, {"name": "入孵申请"}, {"name": "项目材料"}, {"name": "工商材料"}, {"name": "其他"}]}
+        },
+        {"field_name": "文件名", "type": 1, "ui_type": "Text"},
+        {"field_name": "上传时间", "type": 5, "ui_type": "DateTime", "property": {"date_formatter": "yyyy-MM-dd HH:mm"}},
+        {"field_name": "文本字符数", "type": 2, "ui_type": "Number", "property": {"formatter": "0"}},
+        {
+          "field_name": "抽取状态",
+          "type": 3,
+          "ui_type": "SingleSelect",
+          "property": {"options": [{"name": "已抽取"}, {"name": "需人工复核"}, {"name": "抽取失败"}]}
+        },
+        {"field_name": "AI摘要", "type": 1, "ui_type": "Text"},
+        {"field_name": "抽取JSON", "type": 1, "ui_type": "Text"},
+        {"field_name": "原文摘录", "type": 1, "ui_type": "Text"}
+      ]
+    },
+    {
+      "key": "team_members",
+      "name": "团队与联系人",
+      "default_view_name": "全部成员",
+      "primary_field": "成员条目",
+      "fields": [
+        {"field_name": "成员条目", "type": 1, "ui_type": "Text"},
+        {"field_name": "项目名称", "type": 1, "ui_type": "Text"},
+        {"field_name": "姓名", "type": 1, "ui_type": "Text"},
+        {"field_name": "职位/角色", "type": 1, "ui_type": "Text"},
+        {"field_name": "教育背景", "type": 1, "ui_type": "Text"},
+        {"field_name": "工作经历", "type": 1, "ui_type": "Text"},
+        {"field_name": "荣誉/资源", "type": 1, "ui_type": "Text"},
+        {"field_name": "联系方式", "type": 1, "ui_type": "Text"},
+        {"field_name": "来源文件", "type": 1, "ui_type": "Text"}
+      ]
+    },
+    {
+      "key": "pipelines",
+      "name": "研发管线",
+      "default_view_name": "全部管线",
+      "primary_field": "管线条目",
+      "fields": [
+        {"field_name": "管线条目", "type": 1, "ui_type": "Text"},
+        {"field_name": "项目名称", "type": 1, "ui_type": "Text"},
+        {"field_name": "管线/产品名称", "type": 1, "ui_type": "Text"},
+        {"field_name": "适应症/应用场景", "type": 1, "ui_type": "Text"},
+        {
+          "field_name": "研发阶段",
+          "type": 3,
+          "ui_type": "SingleSelect",
+          "property": {"options": [{"name": "未披露"}, {"name": "概念验证"}, {"name": "临床前"}, {"name": "IND准备"}, {"name": "临床I期"}, {"name": "临床II期"}, {"name": "临床III期"}, {"name": "注册/上市"}, {"name": "商业化"}, {"name": "非生物医药"}]}
+        },
+        {"field_name": "研发内容", "type": 1, "ui_type": "Text"},
+        {"field_name": "技术优势", "type": 1, "ui_type": "Text"},
+        {"field_name": "关键数据/设备", "type": 1, "ui_type": "Text"},
+        {"field_name": "知识产权", "type": 1, "ui_type": "Text"},
+        {"field_name": "下一里程碑", "type": 1, "ui_type": "Text"},
+        {"field_name": "来源文件", "type": 1, "ui_type": "Text"}
+      ]
+    },
+    {
+      "key": "incubation_needs",
+      "name": "入孵需求",
+      "default_view_name": "全部需求",
+      "primary_field": "需求条目",
+      "fields": [
+        {"field_name": "需求条目", "type": 1, "ui_type": "Text"},
+        {"field_name": "项目名称", "type": 1, "ui_type": "Text"},
+        {
+          "field_name": "需求类型",
+          "type": 3,
+          "ui_type": "SingleSelect",
+          "property": {"options": [{"name": "办公室"}, {"name": "实验室"}, {"name": "设备"}, {"name": "技术服务"}, {"name": "平台资源"}, {"name": "环评/危废"}, {"name": "融资"}, {"name": "市场/BD"}, {"name": "政策"}, {"name": "其他"}]}
+        },
+        {"field_name": "需求明细", "type": 1, "ui_type": "Text"},
+        {"field_name": "数量/规格", "type": 1, "ui_type": "Text"},
+        {"field_name": "使用场景", "type": 1, "ui_type": "Text"},
+        {
+          "field_name": "优先级",
+          "type": 3,
+          "ui_type": "SingleSelect",
+          "property": {"options": [{"name": "高"}, {"name": "中"}, {"name": "低"}, {"name": "待定"}]}
+        },
+        {
+          "field_name": "状态",
+          "type": 3,
+          "ui_type": "SingleSelect",
+          "property": {"options": [{"name": "待评估"}, {"name": "可满足"}, {"name": "需协调"}, {"name": "暂不满足"}, {"name": "已完成"}]}
+        },
+        {"field_name": "来源文件", "type": 1, "ui_type": "Text"}
+      ]
+    },
+    {
+      "key": "financing_events",
+      "name": "融资与商业",
+      "default_view_name": "全部融资商业",
+      "primary_field": "条目",
+      "fields": [
+        {"field_name": "条目", "type": 1, "ui_type": "Text"},
+        {"field_name": "项目名称", "type": 1, "ui_type": "Text"},
+        {
+          "field_name": "类型",
+          "type": 3,
+          "ui_type": "SingleSelect",
+          "property": {"options": [{"name": "历史融资"}, {"name": "当前融资计划"}, {"name": "估值"}, {"name": "商业模式"}, {"name": "客户/订单"}, {"name": "其他"}]}
+        },
+        {"field_name": "轮次", "type": 1, "ui_type": "Text"},
+        {"field_name": "金额", "type": 1, "ui_type": "Text"},
+        {"field_name": "估值", "type": 1, "ui_type": "Text"},
+        {"field_name": "投资方/客户", "type": 1, "ui_type": "Text"},
+        {"field_name": "时间", "type": 1, "ui_type": "Text"},
+        {"field_name": "商业模式/资金用途", "type": 1, "ui_type": "Text"},
+        {"field_name": "来源文件", "type": 1, "ui_type": "Text"}
+      ]
+    },
+    {
+      "key": "risks",
+      "name": "风险与待确认",
+      "default_view_name": "全部问题",
+      "primary_field": "问题",
+      "fields": [
+        {"field_name": "问题", "type": 1, "ui_type": "Text"},
+        {"field_name": "项目名称", "type": 1, "ui_type": "Text"},
+        {
+          "field_name": "类型",
+          "type": 3,
+          "ui_type": "SingleSelect",
+          "property": {"options": [{"name": "材料缺失"}, {"name": "信息冲突"}, {"name": "技术风险"}, {"name": "市场风险"}, {"name": "合规/环评"}, {"name": "融资风险"}, {"name": "其他"}]}
+        },
+        {
+          "field_name": "严重程度",
+          "type": 3,
+          "ui_type": "SingleSelect",
+          "property": {"options": [{"name": "高"}, {"name": "中"}, {"name": "低"}, {"name": "待定"}]}
+        },
+        {"field_name": "说明", "type": 1, "ui_type": "Text"},
+        {"field_name": "建议动作", "type": 1, "ui_type": "Text"},
+        {
+          "field_name": "状态",
+          "type": 3,
+          "ui_type": "SingleSelect",
+          "property": {"options": [{"name": "待确认"}, {"name": "处理中"}, {"name": "已解决"}, {"name": "暂缓"}]}
+        },
+        {"field_name": "来源文件", "type": 1, "ui_type": "Text"}
+      ]
+    },
+    {
+      "key": "followups",
+      "name": "跟进任务",
+      "default_view_name": "全部跟进",
+      "primary_field": "跟进标题",
+      "fields": [
+        {"field_name": "跟进标题", "type": 1, "ui_type": "Text"},
+        {"field_name": "项目名称", "type": 1, "ui_type": "Text"},
+        {
+          "field_name": "状态",
+          "type": 3,
+          "ui_type": "SingleSelect",
+          "property": {"options": [{"name": "待初筛"}, {"name": "等待补充材料"}, {"name": "已约沟通"}, {"name": "已入库"}, {"name": "已入孵"}, {"name": "暂缓"}, {"name": "已完成"}]}
+        },
+        {"field_name": "下一步", "type": 1, "ui_type": "Text"},
+        {"field_name": "负责人", "type": 1, "ui_type": "Text"},
+        {"field_name": "截止日期", "type": 5, "ui_type": "DateTime", "property": {"date_formatter": "yyyy-MM-dd"}},
+        {"field_name": "备注", "type": 1, "ui_type": "Text"}
+      ]
+    }
+  ]
+}
